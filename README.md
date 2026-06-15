@@ -1,3 +1,3 @@
 # attendance-calculator
 
-Initial repository setup.
+Complete project details.
