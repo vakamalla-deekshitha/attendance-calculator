@@ -1,1 +1,264 @@
-<!-- HTML Skeleton -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Calculator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="bg-orb orb-1"></div>
+        <div class="bg-orb orb-2"></div>
+        <div class="bg-orb orb-3"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark glass-nav">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="bi bi-clipboard-check me-2"></i>Attendance Calculator
+            </a>
+            <span class="badge bg-info px-3 py-2">
+                <i class="bi bi-mortarboard me-1"></i> Student Tool
+            </span>
+        </div>
+    </nav>
+
+    <div class="container py-4">
+        <!-- Overall Stats -->
+        <div class="row g-4 mb-4 fade-in">
+            <div class="col-lg-3 col-md-6">
+                <div class="glass-card stat-card h-100">
+                    <div class="stat-icon bg-grad-blue">
+                        <i class="bi bi-journal-bookmark-fill"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-label">Total Subjects</span>
+                        <span class="stat-value" id="totalSubjects">0</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="glass-card stat-card h-100">
+                    <div class="stat-icon bg-grad-green">
+                        <i class="bi bi-check2-all"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-label">Classes Attended</span>
+                        <span class="stat-value" id="totalAttended">0</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="glass-card stat-card h-100">
+                    <div class="stat-icon bg-grad-orange">
+                        <i class="bi bi-calendar-event"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-label">Total Classes</span>
+                        <span class="stat-value" id="totalClasses">0</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="glass-card stat-card h-100">
+                    <div class="stat-icon" id="overallIcon">
+                        <i class="bi bi-percent"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-label">Overall Attendance</span>
+                        <span class="stat-value" id="overallPercent">0%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Overall Progress Bar -->
+        <div class="glass-card mb-4 fade-in" id="overallProgressCard">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h6 class="mb-0 text-white">
+                    <i class="bi bi-speedometer2 text-info me-2"></i>Overall Attendance Progress
+                </h6>
+                <span id="overallStatus" class="badge">—</span>
+            </div>
+            <div class="progress overall-progress">
+                <div class="progress-bar" id="overallBar" role="progressbar" style="width: 0%"></div>
+            </div>
+            <div class="d-flex justify-content-between mt-1">
+                <small class="text-danger">75% Required</small>
+                <small class="text-muted" id="overallBarLabel">0%</small>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Left Column: Add Subject Form -->
+            <div class="col-lg-5">
+                <div class="glass-card mb-4 fade-in">
+                    <h5 class="card-title text-white mb-3">
+                        <i class="bi bi-plus-circle-fill me-2 text-primary"></i>Add Subject
+                    </h5>
+                    <form id="subjectForm">
+                        <div class="mb-3">
+                            <label class="form-label text-light">Subject Name</label>
+                            <input type="text" class="form-control custom-input" id="subjectName" placeholder="e.g. Data Structures" required>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <label class="form-label text-light">Total Classes</label>
+                                <input type="number" class="form-control custom-input" id="totalClassesInput" min="1" placeholder="e.g. 40" required>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label text-light">Classes Attended</label>
+                                <input type="number" class="form-control custom-input" id="attendedClassesInput" min="0" placeholder="e.g. 35" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 btn-glow">
+                            <i class="bi bi-plus-lg me-2"></i>Add Subject
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Quick Actions Info -->
+                <div class="glass-card fade-in">
+                    <h5 class="card-title text-white mb-3">
+                        <i class="bi bi-info-circle-fill me-2 text-warning"></i>How It Works
+                    </h5>
+                    <div class="info-item mb-3">
+                        <span class="info-dot bg-success"></span>
+                        <div>
+                            <strong class="text-white">Safe (≥ 85%)</strong>
+                            <p class="text-muted mb-0 small">You're doing great! Keep it up.</p>
+                        </div>
+                    </div>
+                    <div class="info-item mb-3">
+                        <span class="info-dot bg-warning"></span>
+                        <div>
+                            <strong class="text-white">Warning (75% - 84%)</strong>
+                            <p class="text-muted mb-0 small">Be careful, don't skip more classes.</p>
+                        </div>
+                    </div>
+                    <div class="info-item mb-3">
+                        <span class="info-dot bg-danger"></span>
+                        <div>
+                            <strong class="text-white">Danger (&lt; 75%)</strong>
+                            <p class="text-muted mb-0 small">You need to attend more classes immediately.</p>
+                        </div>
+                    </div>
+                    <hr class="border-secondary">
+                    <p class="text-muted small mb-0">
+                        <i class="bi bi-lightbulb me-1 text-warning"></i>
+                        The calculator shows how many classes you can skip or must attend to reach/maintain 75% attendance.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right Column: Chart + Table -->
+            <div class="col-lg-7">
+                <!-- Doughnut Chart -->
+                <div class="glass-card mb-4 fade-in">
+                    <h5 class="card-title text-white mb-3">
+                        <i class="bi bi-pie-chart-fill me-2 text-success"></i>Attendance Breakdown
+                    </h5>
+                    <div class="chart-container">
+                        <canvas id="attendanceChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Subject Cards -->
+                <div id="subjectCards" class="row g-3 mb-4">
+                    <!-- Dynamic subject cards -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Subjects Table -->
+        <div class="glass-card mt-4 fade-in">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="card-title text-white mb-0">
+                    <i class="bi bi-table me-2 text-primary"></i>All Subjects
+                </h5>
+                <button class="btn btn-sm btn-outline-danger" id="clearAllBtn">
+                    <i class="bi bi-trash3 me-1"></i>Clear All
+                </button>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-dark table-hover custom-table">
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Attended</th>
+                            <th>Total</th>
+                            <th>Attendance</th>
+                            <th>Status</th>
+                            <th>Advisory</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="subjectsBody">
+                        <tr>
+                            <td colspan="7" class="text-center text-muted py-4">
+                                <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+                                No subjects added yet. Add your first subject above!
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div class="modal fade" id="editModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content glass-modal">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title text-white"><i class="bi bi-pencil-square me-2"></i>Edit Subject</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="editId">
+                    <div class="mb-3">
+                        <label class="form-label text-light">Subject Name</label>
+                        <input type="text" class="form-control custom-input" id="editName">
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-6">
+                            <label class="form-label text-light">Total Classes</label>
+                            <input type="number" class="form-control custom-input" id="editTotal" min="1">
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label text-light">Classes Attended</label>
+                            <input type="number" class="form-control custom-input" id="editAttended" min="0">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary btn-glow" id="saveEditBtn">
+                        <i class="bi bi-check-lg me-1"></i>Save Changes
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 9999;">
+        <div id="toast" class="toast align-items-center border-0" role="alert">
+            <div class="d-flex">
+                <div class="toast-body" id="toastMessage"></div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
